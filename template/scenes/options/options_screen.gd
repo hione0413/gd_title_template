@@ -23,6 +23,14 @@ var _tab_buttons: Array[Button] = []
 var _tab_group: ButtonGroup
 var _pending_rebuild_index: int = -1
 
+# When set (by pause menu, etc.), Back invokes this instead of changing
+# scenes to the title. Lets options open as a modal layer above gameplay.
+var _back_callback: Callable = Callable()
+
+
+func set_back_callback(cb: Callable) -> void:
+	_back_callback = cb
+
 
 func _ready() -> void:
 	_retranslate()
@@ -106,6 +114,9 @@ func _on_reset() -> void:
 
 
 func _on_back() -> void:
+	if _back_callback.is_valid():
+		_back_callback.call()
+		return
 	get_tree().change_scene_to_file(TITLE_SCENE)
 
 

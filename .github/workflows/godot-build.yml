@@ -1,0 +1,63 @@
+# Sample GitHub Actions workflow for exporting a Godot 4.6 project and
+# uploading the result as build artifacts. Configure export presets in
+# the Godot editor (`Project > Export...`) and commit `export_presets.cfg`
+# before this will produce binaries.
+#
+# Disabled by default — push a tag matching `v*` to run the release job,
+# or trigger manually via the "Run workflow" button.
+
+name: Build
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+env:
+  GODOT_VERSION: "4.6-stable"
+  PROJECT_NAME: "gd_title_template"
+
+jobs:
+  export:
+    name: Export ${{ matrix.preset }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - preset: "Windows Desktop"
+            artifact: "windows"
+            output: "build/windows/${{ github.event.repository.name }}.exe"
+          - preset: "Linux/X11"
+            artifact: "linux"
+            output: "build/linux/${{ github.event.repository.name }}.x86_64"
+          - preset: "Web"
+            artifact: "web"
+            output: "build/web/index.html"
+
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: true
+
+      - name: Set up Godot ${{ env.GODOT_VERSION }}
+        uses: chickensoft-games/setup-godot@v2
+        with:
+          version: ${{ env.GODOT_VERSION }}
+          use-dotnet: false
+          include-templates: true
+
+      - name: Import project
+        run: godot --headless --import || true
+
+      - name: Export
+        run: |
+          mkdir -p "$(dirname '${{ matrix.output }}')"
+          godot --headless --export-release "${{ matrix.preset }}" "${{ matrix.output }}"
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ env.PROJECT_NAME }}-${{ matrix.artifact }}
+          path: build/${{ matrix.artifact }}/
+          retention-days: 14

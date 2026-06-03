@@ -1,0 +1,36 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://template/scenes/loading_screen.gd" id="1"]
+
+[node name="LoadingScreen" type="Control"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+script = ExtResource("1")
+
+[node name="Background" type="ColorRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.05, 0.06, 0.08, 1)
+
+[node name="Center" type="CenterContainer" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="VBox" type="VBoxContainer" parent="Center"]
+custom_minimum_size = Vector2(480, 0)
+theme_override_constants/separation = 20
+
+[node name="Label" type="Label" parent="Center/VBox"]
+text = "Loading..."
+theme_override_font_sizes/font_size = 28
+horizontal_alignment = 1
+
+[node name="ProgressBar" type="ProgressBar" parent="Center/VBox"]
+custom_minimum_size = Vector2(480, 24)
+min_value = 0.0
+max_value = 1.0
+step = 0.001
+show_percentage = true

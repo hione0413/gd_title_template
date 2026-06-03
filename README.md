@@ -4,13 +4,18 @@ Godot 4.6 + GDScript 기반 **재사용 가능한 타이틀 화면 / 옵션 / �
 
 ## 기능
 
-- **타이틀 화면** — Continue / New Game / Load / Options / Quit. 세이브 유무에 따라 메뉴 항목 자동 조정. 우측 하단 게임 버전 표시.
+- **오프닝 / 인트로** — 게임 타이틀 페이드 인/아웃 후 타이틀 진입. 아무 키 누르면 스킵. (env.cfg로 커스텀 가능)
+- **타이틀 화면** — Continue / New Game / Load / Options / Credits / Quit. 세이브 유무 + cfg에 따라 메뉴 항목 자동 조정. 우측 하단 게임 버전.
+- **일시정지 메뉴** — 게임 중 ESC → Resume / Save / Options / Title. 옵션은 게임 위에 모달로 열림 (씬 전환 없음).
+- **로딩 화면** — `SceneLoader.load_scene(path)` 호출 시 진행률 바 표시 (`ResourceLoader.load_threaded_*` 사용).
+- **크레딧 화면** — `game/credits.txt` 로드 → BBCode + 미니 Markdown 변환 → 스크롤 텍스트.
 - **옵션 화면** — 4탭 (디스플레이 / 오디오 / 입력 / 언어). 고정 폭 커스텀 탭 바, 가운데 정렬 행 레이아웃.
   - Apply 버튼 없음 — 변경 즉시 적용 + 디스크 저장
   - 디스플레이 위험 변경(해상도/창모드)은 10초 카운트다운 확인 팝업, 미확정 시 자동 복원
   - 언어 변경 시 옵션 화면 자체도 즉시 재번역
 - **세이브 / 로드** — 슬롯 N개 (env.cfg 조절). 빠른 저장(F5) + 슬롯 선택 UI(F9). 메타데이터(시간/씬/버전) 자동 첨부.
-- **BGM 관리** — `MusicManager` 자동로드. 씬 전환에도 음악 유지 (타이틀 → 옵션 → 타이틀 자연스러움). 절차적 사인파/화음/클릭 생성기 내장 → 외부 오디오 파일 없이 시연 가능.
+- **BGM 관리** — `MusicManager` 자동로드. 씬 전환에도 음악 유지. **크로스페이드** 지원 (`fade_to`, `fade_to_file`, `fade_out`). 절차적 사인파/화음/클릭 생성기 내장 → 외부 오디오 파일 없이 시연 가능.
+- **게임패드** — 입력 리바인딩이 키보드/마우스/게임패드 버튼/스틱 모두 지원. 텍스트 글리프 매핑 (`[E]`, `(A)`, `L Stick ←` 등).
 - **다국어** — CSV 기반 런타임 로드. 템플릿 키 / 게임 키 별도 CSV. 한 / 영 / 일 기본 포함.
 - **설정 영구화** — `user://settings.cfg` 자동 저장 / 복원. 입력 액션 리바인딩 포함.
 
@@ -132,9 +137,13 @@ godot.windows.opt.tools.64.exe --headless --path "..." --quit-after 60
 |---|---|
 | `F5` | 슬롯 1번에 빠른 저장 |
 | `F9` | 세이브 메뉴 (슬롯 선택 화면) |
-| `ESC` | 타이틀로 복귀 |
+| `ESC` | 일시정지 메뉴 열기 |
 
 `game/scenes/main.gd` 의 `_unhandled_input`에서 수정 가능.
+
+## CI/CD
+
+`.github/workflows/godot-build.yml` 샘플 워크플로 — `v*` 태그 푸시 시 Windows/Linux/Web 빌드. `scripts/butler_publish.sh` — itch.io 업로드 샘플 (export_presets.cfg + butler 설치 필요).
 
 ## 주의
 

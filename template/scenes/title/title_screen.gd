@@ -2,6 +2,7 @@ extends Control
 
 const OPTIONS_SCENE := "res://template/scenes/options/options_screen.tscn"
 const SAVE_SELECT_SCENE := "res://template/scenes/title/save_select.tscn"
+const CREDITS_SCENE := "res://template/scenes/credits.tscn"
 const SaveSelectScript := preload("res://template/scenes/title/save_select.gd")
 const ProceduralAudioScript := preload("res://template/scripts/procedural_audio.gd")
 
@@ -57,6 +58,8 @@ func _build_menu() -> void:
 	_add_button(play_key, _on_play)
 	_add_button("TITLE_LOAD", _on_load)
 	_add_button("TITLE_OPTIONS", _on_options)
+	if EnvConfig.credits_path != "":
+		_add_button("TITLE_CREDITS", _on_credits)
 	_add_button("TITLE_QUIT", _on_quit)
 
 
@@ -93,6 +96,10 @@ func _on_load() -> void:
 
 func _on_options() -> void:
 	get_tree().change_scene_to_file(OPTIONS_SCENE)
+
+
+func _on_credits() -> void:
+	get_tree().change_scene_to_file(CREDITS_SCENE)
 
 
 func _on_quit() -> void:

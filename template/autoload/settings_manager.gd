@@ -235,6 +235,11 @@ func _event_from_dict(d: Dictionary) -> InputEvent:
 			var ev := InputEventJoypadButton.new()
 			ev.button_index = int(d.get("button_index", 0))
 			return ev
+		"joy_motion":
+			var ev := InputEventJoypadMotion.new()
+			ev.axis = int(d.get("axis", 0))
+			ev.axis_value = float(d.get("axis_value", 1.0))
+			return ev
 	return null
 
 
@@ -245,6 +250,8 @@ func event_to_dict(ev: InputEvent) -> Dictionary:
 		return {"type": "mouse", "button_index": ev.button_index}
 	if ev is InputEventJoypadButton:
 		return {"type": "joy_button", "button_index": ev.button_index}
+	if ev is InputEventJoypadMotion:
+		return {"type": "joy_motion", "axis": ev.axis, "axis_value": ev.axis_value}
 	return {}
 
 

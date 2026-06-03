@@ -1,0 +1,22 @@
+# Your Game Title
+
+## Development
+- Your Name — design, programming
+- Collaborator Name — art, music
+
+## Engine
+- Built with [color=#88c0d0]Godot 4.6[/color]
+
+## Special Thanks
+- Playtesters
+- Anyone you want to acknowledge here
+
+## License
+- Game (c) 2026 Your Name. All rights reserved.
+- Built on [color=#a3be8c]gd_title_template[/color] by hione0413.
+
+—
+
+Replace this file (game/credits.txt) with your own credits. Supports
+plain text plus a tiny Markdown subset (# heading, ## subheading, -
+bullet) and Godot BBCode tags ([b], [color=...], [center], etc.).

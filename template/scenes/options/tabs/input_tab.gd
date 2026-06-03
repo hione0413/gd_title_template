@@ -1,5 +1,8 @@
 extends Control
 
+const InputIconsScript := preload("res://template/scripts/input_icons.gd")
+const JOY_AXIS_DEADZONE := 0.6  # so resting analog noise doesn't bind
+
 var _rows: Dictionary = {}
 var _waiting_action: String = ""
 var _waiting_button: Button = null
@@ -33,24 +36,10 @@ func _add_row(parent: GridContainer, action_name: String) -> void:
 
 	var btn := Button.new()
 	btn.custom_minimum_size = Vector2(280, 32)
-	btn.text = _action_display(action_name)
+	btn.text = InputIconsScript.glyph_for_action(action_name)
 	btn.pressed.connect(_on_rebind_pressed.bind(action_name, btn))
 	parent.add_child(btn)
 	_rows[action_name] = btn
-
-
-func _action_display(action_name: String) -> String:
-	var events := InputMap.action_get_events(action_name)
-	if events.is_empty():
-		return "—"
-	var ev: InputEvent = events[0]
-	if ev is InputEventKey:
-		return OS.get_keycode_string((ev as InputEventKey).physical_keycode if (ev as InputEventKey).physical_keycode != 0 else (ev as InputEventKey).keycode)
-	if ev is InputEventMouseButton:
-		return "Mouse %d" % (ev as InputEventMouseButton).button_index
-	if ev is InputEventJoypadButton:
-		return "Joy Btn %d" % (ev as InputEventJoypadButton).button_index
-	return ev.as_text()
 
 
 func _on_rebind_pressed(action_name: String, btn: Button) -> void:
@@ -62,27 +51,50 @@ func _on_rebind_pressed(action_name: String, btn: Button) -> void:
 func _input(event: InputEvent) -> void:
 	if _waiting_action == "":
 		return
-	if not (event is InputEventKey or event is InputEventMouseButton or event is InputEventJoypadButton):
+	if event is InputEventKey:
+		var ek := event as InputEventKey
+		if not ek.pressed or ek.echo:
+			return
+		if ek.keycode == KEY_ESCAPE:
+			_cancel_rebind()
+			return
+		_apply_rebind(event)
 		return
-	if not event.is_pressed():
+	if event is InputEventMouseButton:
+		if not (event as InputEventMouseButton).pressed:
+			return
+		_apply_rebind(event)
 		return
-	if event is InputEventKey and (event as InputEventKey).keycode == KEY_ESCAPE:
-		_waiting_button.text = _action_display(_waiting_action)
-		_waiting_action = ""
-		_waiting_button = null
-		get_viewport().set_input_as_handled()
+	if event is InputEventJoypadButton:
+		if not (event as InputEventJoypadButton).pressed:
+			return
+		_apply_rebind(event)
 		return
+	if event is InputEventJoypadMotion:
+		var jm := event as InputEventJoypadMotion
+		if absf(jm.axis_value) < JOY_AXIS_DEADZONE:
+			return
+		# Quantize axis_value to ±1 so the saved event is direction-only.
+		var quantized := jm.duplicate() as InputEventJoypadMotion
+		quantized.axis_value = 1.0 if jm.axis_value > 0 else -1.0
+		_apply_rebind(quantized)
+
+
+func _apply_rebind(event: InputEvent) -> void:
 	InputMap.action_erase_events(_waiting_action)
 	InputMap.action_add_event(_waiting_action, event)
-	var dict := {
-		_waiting_action: [SettingsManager.event_to_dict(event)]
-	}
-	var bindings: Dictionary = SettingsManager.get_value("input", "bindings", {})
-	bindings = bindings.duplicate()
-	bindings[_waiting_action] = dict[_waiting_action]
+	var bindings: Dictionary = SettingsManager.get_value("input", "bindings", {}).duplicate()
+	bindings[_waiting_action] = [SettingsManager.event_to_dict(event)]
 	SettingsManager.set_value("input", "bindings", bindings)
 	SettingsManager.save_to_disk()
-	_waiting_button.text = _action_display(_waiting_action)
+	_waiting_button.text = InputIconsScript.glyph_for_action(_waiting_action)
+	_waiting_action = ""
+	_waiting_button = null
+	get_viewport().set_input_as_handled()
+
+
+func _cancel_rebind() -> void:
+	_waiting_button.text = InputIconsScript.glyph_for_action(_waiting_action)
 	_waiting_action = ""
 	_waiting_button = null
 	get_viewport().set_input_as_handled()

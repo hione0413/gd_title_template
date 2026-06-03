@@ -119,7 +119,7 @@ Title screen artwork, fonts, menu layout, button styling, options screen styling
 
 ## Architecture
 
-### Six autoloads, ordered
+### Seven autoloads, ordered
 
 Declared in `project.godot` in this order — order matters because later autoloads read from earlier ones:
 
@@ -131,9 +131,11 @@ Declared in `project.godot` in this order — order matters because later autolo
 
 4. **`SaveManager`** (`template/autoload/save_manager.gd`) — slot-based game-state save/load. Slots live at `user://saves/slot_N.save` as `ConfigFile`. Template owns the *container* (slot count via `slot_count()`, file format, metadata); the game owns the *payload* (via `payload_provider` / `payload_applier`).
 
-5. **`MusicManager`** (`template/autoload/music_manager.gd`) — persistent BGM player on the `BGM` audio bus. Survives scene changes (the entire point — title BGM must continue when the user opens Options). API: `play(stream, key, volume_db)`, `stop()`, `is_playing()`, `current_key()`. The `key` argument is a de-dupe identifier; calling `play` with the same key as the current track is a no-op, so re-entering the title doesn't restart the music.
+5. **`MusicManager`** (`template/autoload/music_manager.gd`) — persistent BGM player on the `BGM` audio bus. Survives scene changes (title BGM must continue when the user opens Options). Two internal `AudioStreamPlayer` nodes power cross-fades. API: `play(stream, key, volume_db)`, `play_file(path, key, volume_db)`, `fade_to(stream, key, duration, volume_db)`, `fade_to_file(path, key, duration, volume_db)`, `fade_out(duration)`, `stop()`. The `key` argument is a de-dupe identifier; same-key calls are no-ops so re-entering a scene doesn't restart the music.
 
-6. **`GameState`** (`game/autoload/game_state.gd`) — game-owned. Holds in-memory state that should round-trip through save files. Registers itself with `SaveManager` in `_ready()`. Each game replaces / extends this with their own state.
+6. **`SceneLoader`** (`template/autoload/scene_loader.gd`) — async scene swap using `ResourceLoader.load_threaded_*`. Use `SceneLoader.load_scene(path)` for heavy scenes; it switches to a loading screen (`template/scenes/loading_screen.tscn`) and changes to the loaded scene when ready. Honors a minimum loading time so the bar is actually visible. For lightweight scenes the existing `get_tree().change_scene_to_file(...)` is still fine.
+
+7. **`GameState`** (`game/autoload/game_state.gd`) — game-owned. Holds in-memory state that should round-trip through save files. Registers itself with `SaveManager` in `_ready()`. Each game replaces / extends this with their own state.
 
 ### The settings flow (load → apply → save)
 
@@ -182,6 +184,26 @@ Each tab is its own scene under `template/scenes/options/tabs/` whose script:
 - Writes back live via `set_value` + `apply_<category>` + `save_to_disk`.
 
 A row layout helper centers the GridContainer inside an `HBoxContainer` (full-rect, `alignment = CENTER`) with right-aligned labels meeting left-aligned controls in the middle.
+
+### Pause menu
+
+`template/scenes/pause_menu.tscn` is a `CanvasLayer` with `process_mode = PROCESS_MODE_WHEN_PAUSED` so its buttons work while `get_tree().paused = true`. Game scenes instantiate it as a child on ESC; on resume it `queue_free`s itself and unpauses. The pause menu's Options button instantiates `options_screen` inline (calling `options.set_back_callback(...)`) so opening options from pause doesn't change scenes — the game stays loaded and paused.
+
+### Opening / splash
+
+`template/scenes/opening.tscn` is the default `run/main_scene`. Fades the game title in/hold/out (~2.2s) then transitions to the title screen. Any input skips immediately. To remove the splash, point `run/main_scene` in `project.godot` straight at `title_screen.tscn`. To use a custom splash, set `[scenes] opening` in `env.cfg` — the default opening detects the override and bounces to it.
+
+### Credits screen
+
+`template/scenes/credits.tscn` renders `EnvConfig.credits_path` (default: `res://game/credits.txt`) into a `RichTextLabel` with BBCode enabled. The script also accepts a tiny Markdown subset (`# heading`, `## subheading`, `- bullet`) and rewrites it to BBCode. Empty/missing path → the credits button is hidden from the title menu.
+
+### Input icons + gamepad
+
+`template/scripts/input_icons.gd` (`class_name InputIcons`) provides text-based glyphs for `InputEventKey` / mouse / `InputEventJoypadButton` / `InputEventJoypadMotion`. Used by `input_tab` so rebind buttons show `[E]`, `(A)`, `L Stick ←` instead of raw codes. Joypad motion rebinds quantize `axis_value` to ±1 so the saved event is direction-only. `SettingsManager.event_to_dict` / `_event_from_dict` serialize all four event types.
+
+### Reusable option-row components
+
+`template/scripts/option_controls/` ships small base classes (`option_row.gd`, `slider_row.gd`, `dropdown_row.gd`, `toggle_row.gd`) for tabs that want consistent right-aligned-label + control rows wired straight to `SettingsManager`. The existing four tabs build their UI directly — these classes are available for new tabs without forcing a refactor.
 
 ## Gotchas
 

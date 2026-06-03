@@ -36,7 +36,18 @@ ACTION_move_down,Move Down,아래로 이동,下移動
 ACTION_jump,Jump,점프,ジャンプ
 ACTION_action,Action,행동,アクション
 GAME_RETURN_HINT,Press ESC to return to title,ESC를 눌러 타이틀로 돌아가기,ESCでタイトルに戻る
+GAME_PAUSE_HINT,Press ESC to pause,ESC를 눌러 일시정지,ESCで一時停止
 GAME_SAVE_HINT,F5 quick save · F9 save menu,F5 빠른 저장 · F9 저장 메뉴,F5 クイックセーブ · F9 セーブメニュー
+PAUSE_HEADING,Paused,일시정지,一時停止
+PAUSE_RESUME,Resume,계속하기,続ける
+PAUSE_SAVE,Save Game,저장하기,セーブ
+PAUSE_OPTIONS,Options,설정,設定
+PAUSE_TITLE,Quit to Title,타이틀로 나가기,タイトルへ
+LOADING,Loading...,불러오는 중...,読み込み中...
+CREDITS_TITLE,Credits,크레딧,クレジット
+CREDITS_EMPTY,(no credits.txt found),(credits.txt 없음),(credits.txtなし)
+OPENING_SKIP_HINT,Press any key to skip,아무 키나 누르면 건너뛰기,何かキーを押してスキップ
+TITLE_CREDITS,Credits,크레딧,クレジット
 TITLE_CONTINUE,Continue,이어하기,続きから
 TITLE_NEW_GAME,New Game,새 게임,はじめから
 TITLE_LOAD,Load Game,불러오기,ロード

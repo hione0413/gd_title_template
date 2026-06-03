@@ -5,6 +5,7 @@ extends Node2D
 
 const TITLE_SCENE := "res://template/scenes/title/title_screen.tscn"
 const SAVE_SELECT_SCENE := "res://template/scenes/title/save_select.tscn"
+const PAUSE_MENU := preload("res://template/scenes/pause_menu.tscn")
 const SaveSelectScript := preload("res://template/scenes/title/save_select.gd")
 const QUICK_SLOT := 1
 const SELF_SCENE := "res://game/scenes/main.tscn"
@@ -12,20 +13,25 @@ const SELF_SCENE := "res://game/scenes/main.tscn"
 @onready var hint_label: Label = $CanvasLayer/Hint
 
 var _status: String = ""
+var _pause_instance: CanvasLayer = null
 
 
 func _ready() -> void:
-	# Switch to game BGM if env.cfg defines one; otherwise stop title BGM
-	# so the game starts silent. To play a different track from code:
-	#   MusicManager.play(your_stream, "game_bgm")
-	if not MusicManager.play_file(EnvConfig.game_bgm_path, "game_bgm"):
-		MusicManager.stop()
+	# Cross-fade to game BGM if env.cfg defines one; otherwise stop title
+	# BGM so the game starts silent. To play a different track from code:
+	#   MusicManager.fade_to(stream, "game_bgm", 1.5)
+	if EnvConfig.game_bgm_path != "":
+		MusicManager.fade_to_file(EnvConfig.game_bgm_path, "game_bgm", 1.0)
+	else:
+		MusicManager.fade_out(0.5)
 	# GameState was either reset (New Game) or hydrated via SaveManager's
 	# payload_applier (Continue/Load) before this scene loaded.
 	_refresh_hint()
 
 
 func _process(_dt: float) -> void:
+	if get_tree().paused:
+		return
 	GameState.ticks_alive += 1
 	if GameState.ticks_alive % 60 == 0:
 		_refresh_hint()
@@ -33,7 +39,7 @@ func _process(_dt: float) -> void:
 
 func _refresh_hint() -> void:
 	var lines: Array[String] = [
-		tr("GAME_RETURN_HINT"),
+		tr("GAME_PAUSE_HINT"),
 		tr("GAME_SAVE_HINT"),
 		"ticks=%d" % GameState.ticks_alive,
 	]
@@ -44,7 +50,7 @@ func _refresh_hint() -> void:
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("ui_cancel"):
-		get_tree().change_scene_to_file(TITLE_SCENE)
+		_toggle_pause()
 		return
 	if not (event is InputEventKey) or not event.pressed or event.echo:
 		return
@@ -55,9 +61,19 @@ func _unhandled_input(event: InputEvent) -> void:
 			_open_save_menu()
 
 
+func _toggle_pause() -> void:
+	if _pause_instance != null:
+		return  # pause menu has its own ESC handler
+	_pause_instance = PAUSE_MENU.instantiate()
+	_pause_instance.closed.connect(_on_pause_closed)
+	add_child(_pause_instance)
+
+
+func _on_pause_closed() -> void:
+	_pause_instance = null
+
+
 func _quick_save() -> void:
-	# payload arg omitted -> SaveManager pulls from GameState via the
-	# payload_provider that GameState registered at startup.
 	var err := SaveManager.save_slot(QUICK_SLOT, null, SELF_SCENE)
 	_status = "Quick-saved slot %d" % QUICK_SLOT if err == OK else "Save failed: %s" % err
 	_refresh_hint()

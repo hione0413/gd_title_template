@@ -7,6 +7,8 @@ const ENV_PATH := "res://env.cfg"
 # hard-coding their own defaults.
 
 var main_scene_path: String = "res://game/scenes/main.tscn"
+var opening_scene_path: String = ""
+var credits_path: String = ""
 var game_title: String = "Game Title"
 var version: String = "0.1.0"
 
@@ -39,6 +41,8 @@ func _load_env() -> void:
 		push_warning("env.cfg not found, using defaults")
 		return
 	main_scene_path = cfg.get_value("scenes", "main", main_scene_path)
+	opening_scene_path = String(cfg.get_value("scenes", "opening", opening_scene_path))
+	credits_path = String(cfg.get_value("scenes", "credits", credits_path))
 	game_title = cfg.get_value("meta", "game_title", game_title)
 	version = cfg.get_value("meta", "version", version)
 	save_slot_count = int(cfg.get_value("save", "slot_count", save_slot_count))
