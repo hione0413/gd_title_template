@@ -1,0 +1,49 @@
+# Godot 4 editor cache — regenerated on every editor launch.
+# Contains import results, filesystem cache, editor layout state, etc.
+.godot/
+
+# CSV import artifacts. This template loads CSVs at runtime via
+# LocaleManager, not Godot's CSV import pipeline, so these are noise.
+*.translation
+
+# Mono / C# build output. Project is pure GDScript, but ignore to stay
+# safe if someone adds a C# tool later.
+.mono/
+.dotnet/
+data_*/
+
+# Godot export builds.
+build/
+exports/
+*.pck
+*.exe
+*.zip
+*.tar.gz
+*.dmg
+*.app
+
+# Per-developer Godot user files that sometimes leak into the project dir.
+override.cfg
+.import/
+
+# OS metadata
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor / IDE files
+.vscode/
+.idea/
+*.code-workspace
+*.swp
+*.swo
+*~
+
+# Generic temp / backup
+*.tmp
+*.bak
+*.orig
+*.log
+
+# NOTE: `*.gd.uid` files are intentionally NOT ignored — Godot 4.4+ uses
+# them to keep script UIDs stable across machines, so they belong in git.

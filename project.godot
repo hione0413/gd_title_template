@@ -1,0 +1,35 @@
+; Engine configuration file.
+; It's best edited using the editor UI and not directly,
+; since the parameters that go here are not all obvious.
+;
+; Format:
+;   [section] ; section goes between []
+;   param=value ; assign values to parameters
+
+config_version=5
+
+[animation]
+
+compatibility/default_parent_skeleton_in_mesh_instance_3d=true
+
+[application]
+
+config/name="Title Scene Template"
+run/main_scene="res://template/scenes/title/title_screen.tscn"
+config/features=PackedStringArray("4.6", "Forward Plus")
+
+[autoload]
+
+EnvConfig="*res://template/autoload/env_config.gd"
+SettingsManager="*res://template/autoload/settings_manager.gd"
+LocaleManager="*res://template/autoload/locale_manager.gd"
+SaveManager="*res://template/autoload/save_manager.gd"
+MusicManager="*res://template/autoload/music_manager.gd"
+GameState="*res://game/autoload/game_state.gd"
+
+[display]
+
+window/size/viewport_width=1280
+window/size/viewport_height=720
+window/subwindows/embed_subwindows=false
+window/stretch/mode="canvas_items"

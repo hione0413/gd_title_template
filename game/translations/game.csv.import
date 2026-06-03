@@ -1,0 +1,19 @@
+[remap]
+
+importer="csv_translation"
+type="Translation"
+uid="uid://b3ixoidpjk06v"
+
+[deps]
+
+files=["res://game/translations/game.en.translation", "res://game/translations/game.en.translation", "res://game/translations/game.en.translation"]
+
+source_file="res://game/translations/game.csv"
+dest_files=["res://game/translations/game.en.translation", "res://game/translations/game.en.translation", "res://game/translations/game.en.translation"]
+
+[params]
+
+compress=1
+delimiter=0
+unescape_keys=false
+unescape_translations=true

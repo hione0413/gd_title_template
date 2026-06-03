@@ -1,0 +1,49 @@
+keys,en,ko,ja
+TITLE_PLAY,Play,플레이,プレイ
+TITLE_OPTIONS,Options,설정,設定
+TITLE_QUIT,Quit,종료,終了
+OPT_TITLE,Options,설정,設定
+OPT_TAB_DISPLAY,Display,디스플레이,ディスプレイ
+OPT_TAB_AUDIO,Audio,오디오,オーディオ
+OPT_TAB_INPUT,Input,입력,入力
+OPT_TAB_LANGUAGE,Language,언어,言語
+OPT_WINDOW_MODE,Window Mode,창 모드,ウィンドウモード
+OPT_WINDOW_WINDOWED,Windowed,창,ウィンドウ
+OPT_WINDOW_FULLSCREEN,Fullscreen,전체화면,フルスクリーン
+OPT_WINDOW_BORDERLESS,Borderless,경계 없음,ボーダーレス
+OPT_RESOLUTION,Resolution,해상도,解像度
+OPT_VSYNC,VSync,수직동기,垂直同期
+OPT_VSYNC_DISABLED,Disabled,꺼짐,オフ
+OPT_VSYNC_ENABLED,Enabled,켜짐,オン
+OPT_VSYNC_ADAPTIVE,Adaptive,적응형,アダプティブ
+OPT_MAX_FPS,Max FPS,최대 FPS,最大FPS
+OPT_FPS_UNLIMITED,Unlimited,제한 없음,無制限
+OPT_BUS_MASTER,Master Volume,마스터 볼륨,マスター音量
+OPT_BUS_BGM,BGM Volume,배경음 볼륨,BGM音量
+OPT_BUS_SFX,SFX Volume,효과음 볼륨,効果音量
+OPT_PRESS_KEY,Press any key...,키를 누르세요...,キーを押してください...
+OPT_BACK,Back,뒤로,戻る
+OPT_APPLY,Apply,적용,適用
+OPT_RESET,Reset to Defaults,기본값 복원,デフォルトに戻す
+OPT_CONFIRM_TITLE,Confirm Display Settings,디스플레이 설정 확인,ディスプレイ設定の確認
+OPT_CONFIRM_TEXT,Keep these settings? Reverting in %d seconds.,이 설정을 유지하시겠습니까? %d초 후 자동 복원됩니다.,この設定を維持しますか？%d秒後に元に戻ります。
+OPT_CONFIRM_KEEP,Keep,유지,維持
+OPT_CONFIRM_REVERT,Revert,되돌리기,元に戻す
+ACTION_move_left,Move Left,왼쪽 이동,左移動
+ACTION_move_right,Move Right,오른쪽 이동,右移動
+ACTION_move_up,Move Up,위로 이동,上移動
+ACTION_move_down,Move Down,아래로 이동,下移動
+ACTION_jump,Jump,점프,ジャンプ
+ACTION_action,Action,행동,アクション
+GAME_RETURN_HINT,Press ESC to return to title,ESC를 눌러 타이틀로 돌아가기,ESCでタイトルに戻る
+GAME_SAVE_HINT,F5 quick save · F9 save menu,F5 빠른 저장 · F9 저장 메뉴,F5 クイックセーブ · F9 セーブメニュー
+TITLE_CONTINUE,Continue,이어하기,続きから
+TITLE_NEW_GAME,New Game,새 게임,はじめから
+TITLE_LOAD,Load Game,불러오기,ロード
+SAVE_TITLE_LOAD,Load Game,불러오기,ロード
+SAVE_TITLE_SAVE,Save Game,저장하기,セーブ
+SAVE_SLOT_LABEL,Slot %d,슬롯 %d,スロット %d
+SAVE_EMPTY,Empty,비어있음,空き
+SAVE_LOAD_BTN,Load,불러오기,ロード
+SAVE_SAVE_BTN,Save,저장,セーブ
+SAVE_DELETE_BTN,Delete,삭제,削除
