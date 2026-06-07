@@ -13,7 +13,7 @@
 
 ## License
 - Game (c) 2026 Your Name. All rights reserved.
-- Built on [color=#a3be8c]gd_title_template[/color] by hione0413.
+- Built on [color=#a3be8c]godot_title_template[/color] by hione0413.
 
 —
 

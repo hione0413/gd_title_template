@@ -3,10 +3,10 @@ extends Node2D
 # Placeholder game entry. Swap the root node type (Node2D <-> Node3D) in
 # the editor if your game is 3D; the save/load wiring is dimension-agnostic.
 
-const TITLE_SCENE := "res://template/scenes/title/title_screen.tscn"
-const SAVE_SELECT_SCENE := "res://template/scenes/title/save_select.tscn"
-const PAUSE_MENU := preload("res://template/scenes/pause_menu.tscn")
-const SaveSelectScript := preload("res://template/scenes/title/save_select.gd")
+const TITLE_SCENE := "res://template/title/scenes/title/title_screen.tscn"
+const SAVE_SELECT_SCENE := "res://template/title/scenes/title/save_select.tscn"
+const PAUSE_MENU := preload("res://template/title/scenes/pause_menu.tscn")
+const SaveSelectScript := preload("res://template/title/scenes/title/save_select.gd")
 const QUICK_SLOT := 1
 const SELF_SCENE := "res://game/scenes/main.tscn"
 
