@@ -42,6 +42,41 @@ layout_mode = 2
 theme_override_constants/separation = 12
 alignment = 1
 
+[node name="Continue" type="Button" parent="Margin/VBox/Menu"]
+layout_mode = 2
+custom_minimum_size = Vector2(280, 48)
+text = "TITLE_CONTINUE"
+
+[node name="NewGame" type="Button" parent="Margin/VBox/Menu"]
+layout_mode = 2
+custom_minimum_size = Vector2(280, 48)
+text = "TITLE_NEW_GAME"
+
+[node name="Play" type="Button" parent="Margin/VBox/Menu"]
+layout_mode = 2
+custom_minimum_size = Vector2(280, 48)
+text = "TITLE_PLAY"
+
+[node name="Load" type="Button" parent="Margin/VBox/Menu"]
+layout_mode = 2
+custom_minimum_size = Vector2(280, 48)
+text = "TITLE_LOAD"
+
+[node name="Options" type="Button" parent="Margin/VBox/Menu"]
+layout_mode = 2
+custom_minimum_size = Vector2(280, 48)
+text = "TITLE_OPTIONS"
+
+[node name="Credits" type="Button" parent="Margin/VBox/Menu"]
+layout_mode = 2
+custom_minimum_size = Vector2(280, 48)
+text = "TITLE_CREDITS"
+
+[node name="Quit" type="Button" parent="Margin/VBox/Menu"]
+layout_mode = 2
+custom_minimum_size = Vector2(280, 48)
+text = "TITLE_QUIT"
+
 [node name="SFXPlayer" type="AudioStreamPlayer" parent="."]
 bus = "SFX"
 

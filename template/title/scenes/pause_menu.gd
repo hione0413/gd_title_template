@@ -12,35 +12,22 @@ const SaveSelectScript := preload("res://template/title/scenes/title/save_select
 
 signal closed
 
-@onready var header: Label = $Center/Panel/Margin/VBox/Header
-@onready var menu_box: VBoxContainer = $Center/Panel/Margin/VBox/Menu
 @onready var center: CenterContainer = $Center
 @onready var options_host: Control = $OptionsHost
+@onready var btn_resume: Button = $Center/Panel/Margin/VBox/Menu/Resume
+@onready var btn_save: Button = $Center/Panel/Margin/VBox/Menu/Save
+@onready var btn_options: Button = $Center/Panel/Margin/VBox/Menu/Options
+@onready var btn_title: Button = $Center/Panel/Margin/VBox/Menu/Title
 
 var _options_instance: Control = null
 
 
 func _ready() -> void:
-	header.text = tr("PAUSE_HEADING")
-	_build_menu()
+	btn_resume.pressed.connect(_on_resume)
+	btn_save.pressed.connect(_on_save)
+	btn_options.pressed.connect(_on_options)
+	btn_title.pressed.connect(_on_title)
 	get_tree().paused = true
-
-
-func _build_menu() -> void:
-	for child in menu_box.get_children():
-		child.queue_free()
-	_add_button("PAUSE_RESUME", _on_resume)
-	_add_button("PAUSE_SAVE", _on_save)
-	_add_button("PAUSE_OPTIONS", _on_options)
-	_add_button("PAUSE_TITLE", _on_title)
-
-
-func _add_button(key: String, callback: Callable) -> void:
-	var b := Button.new()
-	b.text = tr(key)
-	b.custom_minimum_size = Vector2(280, 40)
-	b.pressed.connect(callback)
-	menu_box.add_child(b)
 
 
 func _unhandled_input(event: InputEvent) -> void:

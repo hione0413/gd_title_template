@@ -7,3 +7,24 @@ anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 script = ExtResource("1")
+
+[node name="Outer" type="HBoxContainer" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 16.0
+alignment = 1
+
+[node name="Grid" type="GridContainer" parent="Outer"]
+size_flags_vertical = 0
+theme_override_constants/h_separation = 24
+theme_override_constants/v_separation = 12
+columns = 2
+
+[node name="LocaleLabel" type="Label" parent="Outer/Grid"]
+custom_minimum_size = Vector2(220, 0)
+text = "OPT_TAB_LANGUAGE"
+horizontal_alignment = 2
+
+[node name="Locale" type="OptionButton" parent="Outer/Grid"]
+custom_minimum_size = Vector2(280, 32)

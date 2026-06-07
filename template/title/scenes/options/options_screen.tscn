@@ -1,6 +1,12 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene load_steps=7 format=3]
 
 [ext_resource type="Script" path="res://template/title/scenes/options/options_screen.gd" id="1"]
+[ext_resource type="PackedScene" path="res://template/title/scenes/options/tabs/display_tab.tscn" id="2"]
+[ext_resource type="PackedScene" path="res://template/title/scenes/options/tabs/audio_tab.tscn" id="3"]
+[ext_resource type="PackedScene" path="res://template/title/scenes/options/tabs/input_tab.tscn" id="4"]
+[ext_resource type="PackedScene" path="res://template/title/scenes/options/tabs/language_tab.tscn" id="5"]
+
+[sub_resource type="ButtonGroup" id="TabGroup"]
 
 [node name="OptionsScreen" type="Control"]
 anchors_preset = 15
@@ -29,25 +35,62 @@ theme_override_constants/margin_bottom = 24
 theme_override_constants/separation = 16
 
 [node name="Header" type="Label" parent="Margin/VBox"]
-text = "Options"
+text = "OPT_TITLE"
 theme_override_font_sizes/font_size = 32
 
 [node name="TabBar" type="HBoxContainer" parent="Margin/VBox"]
 alignment = 1
 theme_override_constants/separation = 4
 
+[node name="Display" type="Button" parent="Margin/VBox/TabBar"]
+custom_minimum_size = Vector2(160, 40)
+toggle_mode = true
+button_group = SubResource("TabGroup")
+focus_mode = 0
+button_pressed = true
+text = "OPT_TAB_DISPLAY"
+
+[node name="Audio" type="Button" parent="Margin/VBox/TabBar"]
+custom_minimum_size = Vector2(160, 40)
+toggle_mode = true
+button_group = SubResource("TabGroup")
+focus_mode = 0
+text = "OPT_TAB_AUDIO"
+
+[node name="Input" type="Button" parent="Margin/VBox/TabBar"]
+custom_minimum_size = Vector2(160, 40)
+toggle_mode = true
+button_group = SubResource("TabGroup")
+focus_mode = 0
+text = "OPT_TAB_INPUT"
+
+[node name="Language" type="Button" parent="Margin/VBox/TabBar"]
+custom_minimum_size = Vector2(160, 40)
+toggle_mode = true
+button_group = SubResource("TabGroup")
+focus_mode = 0
+text = "OPT_TAB_LANGUAGE"
+
 [node name="Tabs" type="TabContainer" parent="Margin/VBox"]
 size_flags_vertical = 3
 tabs_visible = false
+
+[node name="DisplayTab" parent="Margin/VBox/Tabs" instance=ExtResource("2")]
+
+[node name="AudioTab" parent="Margin/VBox/Tabs" instance=ExtResource("3")]
+
+[node name="InputTab" parent="Margin/VBox/Tabs" instance=ExtResource("4")]
+
+[node name="LanguageTab" parent="Margin/VBox/Tabs" instance=ExtResource("5")]
 
 [node name="Buttons" type="HBoxContainer" parent="Margin/VBox"]
 alignment = 2
 theme_override_constants/separation = 12
 
 [node name="Reset" type="Button" parent="Margin/VBox/Buttons"]
-text = "Reset"
 custom_minimum_size = Vector2(160, 40)
+text = "OPT_RESET"
 
 [node name="Back" type="Button" parent="Margin/VBox/Buttons"]
-text = "Back"
 custom_minimum_size = Vector2(120, 40)
+text = "OPT_BACK"
