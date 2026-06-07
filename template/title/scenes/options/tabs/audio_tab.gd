@@ -17,7 +17,11 @@ const TEST_PROFILES := {
 }
 const DEFAULT_PROFILE := {"kind": "sine", "freq": 440.0, "duration": 0.3}
 
+# Rows are built procedurally because bus count is driven by env.cfg.
+# Fixed nodes wouldn't allow N sliders without scene-tree surgery.
 var sliders: Dictionary = {}
+var _labels: Dictionary = {}
+var _value_labels: Dictionary = {}
 
 
 func _ready() -> void:
@@ -79,6 +83,8 @@ func _add_slider_row(parent: GridContainer, bus_name: String) -> void:
 			_play_test_tone(bus_name)
 	)
 	sliders[bus_name] = slider
+	_labels[bus_name] = label
+	_value_labels[bus_name] = value_label
 
 
 func _play_test_tone(bus_name: String) -> void:
@@ -97,6 +103,20 @@ func _play_test_tone(bus_name: String) -> void:
 	add_child(player)
 	player.finished.connect(player.queue_free)
 	player.play()
+
+
+func retranslate() -> void:
+	for bus_name in _labels:
+		var lbl: Label = _labels[bus_name]
+		lbl.text = _label_for_bus(String(bus_name))
+
+
+func reload() -> void:
+	for bus_name in sliders:
+		var slider: HSlider = sliders[bus_name]
+		var db: float = float(SettingsManager.get_value("audio", String(bus_name), 0.0))
+		slider.value = clamp(SettingsManager.db_to_linear(db), 0.0, 1.0)
+		_value_labels[bus_name].text = "%d%%" % int(round(slider.value * 100.0))
 
 
 func commit() -> void:

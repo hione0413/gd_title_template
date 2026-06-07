@@ -33,12 +33,28 @@ theme_override_constants/separation = 16
 alignment = 1
 
 [node name="Header" type="Label" parent="Center/Panel/Margin/VBox"]
-text = "Paused"
+text = "PAUSE_HEADING"
 horizontal_alignment = 1
 theme_override_font_sizes/font_size = 32
 
 [node name="Menu" type="VBoxContainer" parent="Center/Panel/Margin/VBox"]
 theme_override_constants/separation = 12
+
+[node name="Resume" type="Button" parent="Center/Panel/Margin/VBox/Menu"]
+custom_minimum_size = Vector2(280, 40)
+text = "PAUSE_RESUME"
+
+[node name="Save" type="Button" parent="Center/Panel/Margin/VBox/Menu"]
+custom_minimum_size = Vector2(280, 40)
+text = "PAUSE_SAVE"
+
+[node name="Options" type="Button" parent="Center/Panel/Margin/VBox/Menu"]
+custom_minimum_size = Vector2(280, 40)
+text = "PAUSE_OPTIONS"
+
+[node name="Title" type="Button" parent="Center/Panel/Margin/VBox/Menu"]
+custom_minimum_size = Vector2(280, 40)
+text = "PAUSE_TITLE"
 
 [node name="OptionsHost" type="Control" parent="."]
 anchors_preset = 15

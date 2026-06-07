@@ -25,10 +25,10 @@ const FPS_OPTIONS := [0, 30, 60, 120, 144, 240]
 
 const REVERT_SECONDS := 10
 
-var window_mode_btn: OptionButton
-var resolution_btn: OptionButton
-var vsync_btn: OptionButton
-var fps_btn: OptionButton
+@onready var window_mode_btn: OptionButton = $Outer/Grid/WindowMode
+@onready var resolution_btn: OptionButton = $Outer/Grid/Resolution
+@onready var vsync_btn: OptionButton = $Outer/Grid/Vsync
+@onready var fps_btn: OptionButton = $Outer/Grid/MaxFps
 
 # Last *confirmed* display state. Used to revert if confirm dialog
 # times out or user clicks 되돌리기.
@@ -41,12 +41,7 @@ var _seconds_left: int = 0
 
 
 func _ready() -> void:
-	var grid := _make_centered_grid(2)
-	window_mode_btn = _add_row(grid, "OPT_WINDOW_MODE", _build_window_mode_options())
-	resolution_btn = _add_row(grid, "OPT_RESOLUTION", _build_resolution_options())
-	vsync_btn = _add_row(grid, "OPT_VSYNC", _build_vsync_options())
-	fps_btn = _add_row(grid, "OPT_MAX_FPS", _build_fps_options())
-
+	_populate_items()
 	_load_current()
 	_snapshot_confirmed()
 
@@ -58,57 +53,41 @@ func _ready() -> void:
 	_build_confirm_dialog()
 
 
-func _make_centered_grid(cols: int) -> GridContainer:
-	var outer := HBoxContainer.new()
-	add_child(outer)
-	outer.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	outer.offset_top = 16
-	outer.alignment = BoxContainer.ALIGNMENT_CENTER
-	var grid := GridContainer.new()
-	grid.columns = cols
-	grid.add_theme_constant_override("h_separation", 24)
-	grid.add_theme_constant_override("v_separation", 12)
-	grid.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
-	outer.add_child(grid)
-	return grid
+func _populate_items() -> void:
+	_fill(window_mode_btn, _window_mode_strings())
+	_fill(resolution_btn, _resolution_strings())
+	_fill(vsync_btn, _vsync_strings())
+	_fill(fps_btn, _fps_strings())
 
 
-func _add_row(parent: GridContainer, label_key: String, items: Array) -> OptionButton:
-	var label := Label.new()
-	label.text = tr(label_key)
-	label.custom_minimum_size = Vector2(220, 0)
-	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-	parent.add_child(label)
-	var btn := OptionButton.new()
-	btn.custom_minimum_size = Vector2(280, 32)
-	for i in range(items.size()):
-		btn.add_item(items[i])
-	parent.add_child(btn)
-	return btn
+func _fill(btn: OptionButton, items: Array[String]) -> void:
+	btn.clear()
+	for s in items:
+		btn.add_item(s)
 
 
-func _build_window_mode_options() -> Array[String]:
+func _window_mode_strings() -> Array[String]:
 	var out: Array[String] = []
 	for m in WINDOW_MODES:
 		out.append(tr(m.key))
 	return out
 
 
-func _build_resolution_options() -> Array[String]:
+func _resolution_strings() -> Array[String]:
 	var out: Array[String] = []
 	for r in RESOLUTIONS:
 		out.append("%d x %d" % [r.x, r.y])
 	return out
 
 
-func _build_vsync_options() -> Array[String]:
+func _vsync_strings() -> Array[String]:
 	var out: Array[String] = []
 	for v in VSYNC_MODES:
 		out.append(tr(v.key))
 	return out
 
 
-func _build_fps_options() -> Array[String]:
+func _fps_strings() -> Array[String]:
 	var out: Array[String] = []
 	for f in FPS_OPTIONS:
 		out.append(tr("OPT_FPS_UNLIMITED") if f == 0 else str(f))
@@ -135,6 +114,24 @@ func _load_current() -> void:
 	var cur_fps: int = int(SettingsManager.get_value("display", "max_fps", 0))
 	var fps_idx := FPS_OPTIONS.find(cur_fps)
 	fps_btn.select(max(0, fps_idx))
+
+
+# --- options_screen hooks ------------------------------------------------
+
+func retranslate() -> void:
+	var prev_mode := window_mode_btn.selected
+	var prev_vsync := vsync_btn.selected
+	var prev_fps := fps_btn.selected
+	_fill(window_mode_btn, _window_mode_strings())
+	_fill(vsync_btn, _vsync_strings())
+	_fill(fps_btn, _fps_strings())
+	window_mode_btn.select(prev_mode)
+	vsync_btn.select(prev_vsync)
+	fps_btn.select(prev_fps)
+
+
+func reload() -> void:
+	_load_current()
 
 
 # --- live apply handlers -------------------------------------------------

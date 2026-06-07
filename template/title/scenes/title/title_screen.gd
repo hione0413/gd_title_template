@@ -6,16 +6,20 @@ const CREDITS_SCENE := "res://template/title/scenes/credits.tscn"
 const SaveSelectScript := preload("res://template/title/scenes/title/save_select.gd")
 const ProceduralAudioScript := preload("res://template/title/scripts/procedural_audio.gd")
 
-# Placeholder BGM: three-voice chord loop generated at startup. Replace
-# the assignment in _setup_audio() with a real loaded stream when the
-# game ships its own music.
-const BGM_FREQS := [196.0, 246.94, 293.66]  # G3 / B3 / D4 — G major triad
+const BGM_FREQS := [196.0, 246.94, 293.66]
 const BGM_DURATION := 4.0
 
 @onready var title_label: Label = $Margin/VBox/Title
 @onready var version_label: Label = $Version
-@onready var menu_box: VBoxContainer = $Margin/VBox/Menu
 @onready var sfx_player: AudioStreamPlayer = $SFXPlayer
+
+@onready var btn_continue: Button = $Margin/VBox/Menu/Continue
+@onready var btn_new_game: Button = $Margin/VBox/Menu/NewGame
+@onready var btn_play: Button = $Margin/VBox/Menu/Play
+@onready var btn_load: Button = $Margin/VBox/Menu/Load
+@onready var btn_options: Button = $Margin/VBox/Menu/Options
+@onready var btn_credits: Button = $Margin/VBox/Menu/Credits
+@onready var btn_quit: Button = $Margin/VBox/Menu/Quit
 
 var _click_stream: AudioStreamWAV
 
@@ -24,16 +28,10 @@ func _ready() -> void:
 	title_label.text = EnvConfig.game_title
 	version_label.text = "v" + EnvConfig.version
 	_setup_audio()
-	_build_menu()
+	_wire_buttons()
+	_refresh_menu_visibility()
 
 
-# BGM is routed through MusicManager (autoload) so it survives scene
-# changes — options screen doesn't stop the music. SFX click stays scene-
-# local because it's only triggered by title buttons.
-#
-# Music source priority:
-#   1. env.cfg [audio] title_bgm (set this to use your own music file)
-#   2. Procedural placeholder chord loop (built-in fallback)
 func _setup_audio() -> void:
 	if not MusicManager.play_file(EnvConfig.title_bgm_path, "title_bgm"):
 		var stream := ProceduralAudioScript.make_chord(BGM_FREQS, BGM_DURATION, true)
@@ -46,32 +44,32 @@ func _play_click() -> void:
 	sfx_player.play()
 
 
-func _build_menu() -> void:
-	for child in menu_box.get_children():
-		child.queue_free()
-
-	var has_saves := SaveManager.has_any_save()
-	if has_saves:
-		_add_button("TITLE_CONTINUE", _on_continue)
-
-	var play_key := "TITLE_NEW_GAME" if has_saves else "TITLE_PLAY"
-	_add_button(play_key, _on_play)
-	_add_button("TITLE_LOAD", _on_load)
-	_add_button("TITLE_OPTIONS", _on_options)
-	if EnvConfig.credits_path != "":
-		_add_button("TITLE_CREDITS", _on_credits)
-	_add_button("TITLE_QUIT", _on_quit)
+func _wire_buttons() -> void:
+	btn_continue.pressed.connect(_wrap(_on_continue))
+	btn_new_game.pressed.connect(_wrap(_on_play))
+	btn_play.pressed.connect(_wrap(_on_play))
+	btn_load.pressed.connect(_wrap(_on_load))
+	btn_options.pressed.connect(_wrap(_on_options))
+	btn_credits.pressed.connect(_wrap(_on_credits))
+	btn_quit.pressed.connect(_wrap(_on_quit))
 
 
-func _add_button(key: String, callback: Callable) -> void:
-	var b := Button.new()
-	b.text = tr(key)
-	b.custom_minimum_size = Vector2(280, 48)
-	b.pressed.connect(func() -> void:
+func _wrap(callback: Callable) -> Callable:
+	return func() -> void:
 		_play_click()
 		callback.call()
-	)
-	menu_box.add_child(b)
+
+
+# Hide Continue when no save exists. Swap NewGame ↔ Play depending on
+# whether the save slot ever had a game in it. Hide Credits when no
+# credits file is configured. All buttons stay in the scene tree so
+# layout/styling is editable in the Godot 2D editor.
+func _refresh_menu_visibility() -> void:
+	var has_saves := SaveManager.has_any_save()
+	btn_continue.visible = has_saves
+	btn_new_game.visible = has_saves
+	btn_play.visible = not has_saves
+	btn_credits.visible = EnvConfig.credits_path != ""
 
 
 func _on_play() -> void:

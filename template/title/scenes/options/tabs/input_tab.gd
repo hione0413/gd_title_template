@@ -3,7 +3,9 @@ extends Control
 const InputIconsScript := preload("res://template/title/scripts/input_icons.gd")
 const JOY_AXIS_DEADZONE := 0.6  # so resting analog noise doesn't bind
 
+# Rows are built procedurally because action list is driven by env.cfg.
 var _rows: Dictionary = {}
+var _labels: Dictionary = {}
 var _waiting_action: String = ""
 var _waiting_button: Button = null
 
@@ -40,6 +42,7 @@ func _add_row(parent: GridContainer, action_name: String) -> void:
 	btn.pressed.connect(_on_rebind_pressed.bind(action_name, btn))
 	parent.add_child(btn)
 	_rows[action_name] = btn
+	_labels[action_name] = label
 
 
 func _on_rebind_pressed(action_name: String, btn: Button) -> void:
@@ -98,6 +101,18 @@ func _cancel_rebind() -> void:
 	_waiting_action = ""
 	_waiting_button = null
 	get_viewport().set_input_as_handled()
+
+
+func retranslate() -> void:
+	for action_name in _labels:
+		var lbl: Label = _labels[action_name]
+		lbl.text = tr("ACTION_" + String(action_name))
+
+
+func reload() -> void:
+	for action_name in _rows:
+		var btn: Button = _rows[action_name]
+		btn.text = InputIconsScript.glyph_for_action(String(action_name))
 
 
 func commit() -> void:
