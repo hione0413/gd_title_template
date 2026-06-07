@@ -1,0 +1,19 @@
+[remap]
+
+importer="csv_translation"
+type="Translation"
+uid="uid://bmu15hmcx7phr"
+
+[deps]
+
+files=["res://template/title/translations/title_template.en.translation", "res://template/title/translations/title_template.ko.translation", "res://template/title/translations/title_template.ja.translation"]
+
+source_file="res://template/title/translations/title_template.csv"
+dest_files=["res://template/title/translations/title_template.en.translation", "res://template/title/translations/title_template.ko.translation", "res://template/title/translations/title_template.ja.translation"]
+
+[params]
+
+compress=1
+delimiter=0
+unescape_keys=false
+unescape_translations=true
